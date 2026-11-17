@@ -7,6 +7,9 @@
 ### ...                                              ###
 ########################################################
 
+MODULES_LOAD=/vendor/lib/modules/modules.load
+[ -f $MODULES_LOAD ] || MODULES_LOAD=/vendor/etc/modules.load
+
 if [ $# -eq 1 ]; then
   cfg_file=$1
 else
@@ -23,9 +26,9 @@ if [ -f $cfg_file ]; then
       "modprobe")
         case ${arg} in
           "-b *" | "-b")
-            arg="-b $(cat /vendor/lib/modules/modules.load)" ;;
+            arg="-b $(cat $MODULES_LOAD)" ;;
           "*" | "")
-            arg="$(cat /vendor/lib/modules/modules.load)" ;;
+            arg="$(cat $MODULES_LOAD)" ;;
         esac
         modprobe -a -d /vendor/lib/modules $arg ;;
     esac
