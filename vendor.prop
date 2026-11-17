@@ -261,3 +261,8 @@ ro.vendor.wlan.gen=gen4m_6895
 
 # Zygote
 zygote.critical_window.minute=10
+
+# USB gadget (used by hardware/mediatek generic init rc)
+vendor.usb.vid=0x2717
+vendor.usb.pid=0xFF08
+vendor.usb.controller=11201000.usb0
