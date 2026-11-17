@@ -1,0 +1,8 @@
+// A17 移除了 android.frameworks.displayservice@1.0 / sensorservice@1.0 HIDL，
+// 但 A14 MTK 相机 blob 仍引用其符号 —— 提供桩实现让 dlopen 能成功。
+cc_library_shared {
+    name: "libmtkcam_hidl_stub",
+    vendor: true,
+    srcs: ["hidl_stub.cpp"],
+    cflags: ["-fvisibility=default"],
+}
